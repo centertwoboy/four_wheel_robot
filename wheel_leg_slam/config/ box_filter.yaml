@@ -1,0 +1,25 @@
+scan_filter_chain:
+- name: box_filter
+  type: laser_filters/LaserScanBoxFilter
+  params:
+    box_frame: laser   # 【重要】一定要填你的雷达坐标系名称
+    # 定义要“扣掉”的矩形区域 (单位：米)
+    # 这里需要你拿尺子量一下雷达距离车身边缘的距离
+    # 下面是一个示例：假设雷达装在左侧，要过滤掉右边的车身
+    max_x: 0.5   # 盒子前方范围
+    min_x: -0.5  # 盒子后方范围
+    max_y: 0.0   # 盒子左边范围 (0表示从雷达中心开始)
+    min_y: -0.4  # 盒子右边范围 (假设车宽0.4米，全在雷达右侧)
+    
+    # invert: true 表示保留盒子内的，false 表示剔除盒子内的
+    # 我们要剔除车身，所以选 false (默认就是 false，某些版本需确认)
+    # 注意：laser_filters 的逻辑有时是 "允许通过的区域"，
+    # 但 BoxFilter 通常用于定义 "保留区域" 或 "剔除区域"。
+    # 如果发现反了，可以换成 LaserScanAngularBoundsFilter 或者调整参数。
+    # 通常 BoxFilter 是保留盒内，所以如果要剔除，可能需要用 polygon filter。
+    
+# # 更推荐：使用 Footprint Filter (剔除足迹)
+# - name: footprint_filter
+#   type: laser_filters/LaserScanFootprintFilter
+#   params:
+#     textural_inscribed_radius: 0.2 # 机器人半径

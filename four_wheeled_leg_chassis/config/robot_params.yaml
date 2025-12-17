@@ -1,0 +1,12 @@
+leg_wheel_controller:
+  ros__parameters:
+    # --- 机构几何参数 ---
+    # --- 单位：m ---
+    L: 0.25         # leg length
+    L_l: 0.30       # base offset in x (half-length)
+    L_w: 0.20       # base offset in y (half-width)
+    m: 0.02         # small y offset
+    R: 0.05         # z offset (if needed)
+
+    # --- 控制参数 ---
+    control_rate: 50.0   # Hz
